@@ -215,6 +215,7 @@
         <div class="acts f" id="cS2"><button class="btn" id="cAs" type="button">Назначить ответственного</button></div>
         <div id="cS3"><h3>Сменить статус</h3><div class="sts" id="cSt"></div></div>
         <div id="cS5"><h3 data-t="cpn">Приоритет обращения</h3><div class="sts" id="cPs"></div></div>
+        <div class="svb" id="cSv" hidden role="status" aria-live="polite"><p id="cSvT"></p><div class="acts f"><button class="btn" id="cSvB" type="button"><span data-t="svs">Сохранить</span></button><button class="btn g" id="cSvC" type="button"><span data-t="cn">Отмена</span></button></div></div>
         <div id="cS4"><h3>Фото результата</h3><input type="file" id="cF" accept="image/jpeg,image/png,image/webp"><div class="acts f"><button class="btn g" id="cUp" type="button">Прикрепить фото</button></div></div><p class="err" id="cErr" role="alert"></p></div>
       <div class="card pn"><h2>Сведения о поступлении</h2><div class="kv"><small>Канал</small><b>Гражданская платформа</b></div><div class="kv"><small>Территория</small><b id="cTr"></b></div>
         <div class="kv"><small data-t="cpr">Приоритет</small><b id="cPr"></b></div>
@@ -406,6 +407,7 @@
   <div class="or" aria-hidden="true"><span data-t="gor">или</span></div>
   <form id="fIn"><div class="fld"><label for="i1">Электронная почта</label><input type="email" id="i1" placeholder="Введите электронную почту" required autocomplete="email"></div>
   <div class="fld"><label for="i2">Пароль</label><input type="password" id="i2" placeholder="Введите пароль" required minlength="6" autocomplete="current-password"></div>
+  <div class="cf-ts" id="tsIn"></div>
   <p class="err" id="iErr" role="alert"></p>
   <div class="acts f"><button class="btn" type="submit">Войти</button></div></form>
   <p class="mt" style="margin:12px 0 0"><button class="lk" type="button" id="toRst">Забыли пароль?</button></p>
@@ -416,6 +418,7 @@
   <div class="dh"><h2>Восстановление пароля</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
   <p class="mt">Укажите почту, и мы отправим ссылку для создания нового пароля.</p>
   <form id="fRst"><div class="fld"><label for="s1">Электронная почта</label><input type="email" id="s1" placeholder="Введите электронную почту" required autocomplete="email"></div>
+  <div class="cf-ts" id="tsRst"></div>
   <p class="err" id="sErr" role="alert"></p>
   <div class="acts f"><button class="btn" type="submit">Отправить ссылку</button></div></form>
   <p class="mt" style="margin:14px 0 0"><button class="lk" type="button" id="toIn2">Назад ко входу</button></p>
@@ -433,6 +436,7 @@
       <div class="fld"><label for="w3">Новый пароль</label><input type="password" id="w3" minlength="8" autocomplete="new-password"></div>
       <div class="fld"><label for="w4">Повторите пароль</label><input type="password" id="w4" minlength="8" autocomplete="new-password"></div>
     </div>
+    <div class="cf-ts" id="tsPw"></div>
     <p class="err" id="wErr" role="alert"></p>
     <div class="acts f"><button class="btn" type="submit" id="wGo"><span id="wGoT"></span></button></div>
     <p class="mt" id="wR" hidden style="margin:12px 0 0"><button class="lk" type="button" id="wResend" data-t="wr">Отправить код ещё раз</button></p>
@@ -440,7 +444,7 @@
 </dialog>
 
 <dialog id="dMfa" aria-labelledby="mfT">
-  <div class="dh"><h2 id="mfT"></h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="dh"><h2 id="mfT"></h2></div>
   <div id="mfV" hidden>
     <p class="mt" data-t="mfv1">Введите 6-значный код из приложения-аутентификатора на вашем телефоне.</p>
     <form id="fMfV" autocomplete="off" novalidate>
@@ -463,7 +467,7 @@
       <div class="acts f"><button class="btn" type="submit" id="meGo" disabled><span data-t="mfok">Подтвердить</span></button></div>
     </form>
   </div>
-  <p class="mfl"><button class="lk" type="button" id="mfLate"><span data-t="mflt">Позже</span></button><button class="lk" type="button" id="mfOut"><span data-t="lout">Выйти</span></button></p>
+  <p class="mfl"><button class="lk" type="button" id="mfOut"><span data-t="lout">Выйти</span></button></p>
 </dialog>
 
 <dialog id="dNew">
@@ -484,6 +488,7 @@
   <form id="fReg"><div class="fld"><label for="r1">Имя</label><input type="text" id="r1" placeholder="Введите имя" required maxlength="60" autocomplete="name"></div>
   <div class="fld"><label for="r2">Электронная почта</label><input type="email" id="r2" placeholder="Введите электронную почту" required autocomplete="email"></div>
   <div class="fld"><label for="r3">Пароль</label><input type="password" id="r3" placeholder="Придумайте пароль" required minlength="8" autocomplete="new-password"><div class="mt" style="margin:6px 0 0;font-size:12px">Минимум 8 символов, буквы и цифры.</div></div>
+  <div class="cf-ts" id="tsReg"></div>
   <p class="err" id="rErr" role="alert"></p>
   <div class="acts f"><button class="btn" type="submit">Зарегистрироваться</button></div></form>
   <p class="mt" style="margin:14px 0 0">Уже есть аккаунт? <button class="lk" type="button" id="toIn">Войти</button></p>

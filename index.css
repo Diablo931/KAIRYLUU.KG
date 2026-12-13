@@ -188,6 +188,12 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max
 dialog .acts{position:sticky;bottom:0;background:var(--sf);padding-top:12px;margin-top:12px}
 dialog .acts .btn{flex:1;justify-content:center}
 .sts .btn{flex:1 1 40%;justify-content:center}
+.sts .btn.pd{outline:2px dashed var(--ac);outline-offset:2px}.sts .btn:disabled{opacity:.6;cursor:default}
+.svb{margin-top:14px;padding:12px;border:1px solid #c7d6f5;border-radius:12px;background:#f3f7ff}
+.svb p{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.svb .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}.svb .acts .btn{flex:1 1 120px;justify-content:center;min-height:44px}
+.svb.ok{background:var(--gb);border-color:#bfe3d1}.svb.ok p{color:var(--gr);margin:0}
+.cf-ts{display:flex;justify-content:center;max-width:100%;overflow:hidden}.cf-ts[hidden]{display:none}.cf-ts iframe{max-width:100%}
 .hrow .btn,.hrow .two{width:100%;justify-content:center}
 }
 @media (max-width:520px){.ch{display:none}.row2{grid-template-columns:1fr}.br{grid-template-columns:96px 1fr 34px}.al b{font-size:15px}}
