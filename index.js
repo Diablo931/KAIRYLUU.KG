@@ -1410,7 +1410,7 @@ var tsObs=new MutationObserver(function(ms){ms.forEach(function(m){var d=m.targe
 function authErr(e){
   var m=(e&&e.message||"").toLowerCase();
   if(m==="captcha_load")return t("tsl");
-  if(m==="captcha_timeout"||m.indexOf("captcha")>-1)return t("tse");
+ if(m==="captcha_timeout"||m.indexOf("captcha")>-1)return t("tse")+" ["+m+"]";
   if(m.indexOf("invalid login")>-1)return"Неверная почта или пароль.";
   if(m.indexOf("already registered")>-1||m.indexOf("already been registered")>-1)return"Эта почта уже зарегистрирована. Нажмите «Войти».";
   if(m.indexOf("not confirmed")>-1)return"Почта не подтверждена. Откройте письмо от сервиса и перейдите по ссылке.";
