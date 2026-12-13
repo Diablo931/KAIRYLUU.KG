@@ -1384,7 +1384,7 @@ function tsMount(box){
   box._tr=true;box._tf=false;
   tsLoad().then(function(){
     box._tw=window.turnstile.render(box,{
-      sitekey:TS_KEY,appearance:"interaction-only",theme:"light",language:"auto",
+      sitekey:TS_KEY,appearance:"always",theme:"light",language:"auto",
       size:window.innerWidth<380?"compact":"normal",retry:"auto","refresh-expired":"auto",
       callback:function(k){box._tk=k},
       "expired-callback":function(){box._tk=""},
