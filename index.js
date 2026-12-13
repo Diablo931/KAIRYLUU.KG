@@ -1397,7 +1397,7 @@ function tsTake(box,err){
     var t0=Date.now(),shown=false;
     (function w(){
       if(box._tk){
-        var k=box._tk;box._tk="";try{window.turnstile.reset(box._tw)}catch(e){}
+        var k=box._tk;box._tk="";if(0)try{window.turnstile.reset(box._tw)}catch(e){}
         if(shown&&err&&err.textContent===t("tsw")){err.textContent="";err.className="err"}
         res(k);return}
       if(box._tf){if(err)err.className="err";rej({message:"captcha_load"});return}
