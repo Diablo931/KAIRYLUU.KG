@@ -1384,7 +1384,7 @@ function tsMount(box){
   box._tr=true;box._tf=false;
   tsLoad().then(function(){
     box._tw=window.turnstile.render(box,{
-      sitekey:TS_KEY,appearance:"always",theme:"light",language:"auto",
+      sitekey:TS_KEY,appearance:"interaction-only",theme:"light",language:"auto",
       size:window.innerWidth<380?"compact":"normal",retry:"auto","refresh-expired":"auto",
       callback:function(k){box._tk=k},
       "expired-callback":function(){box._tk=""},
@@ -1397,20 +1397,22 @@ function tsTake(box,err){
     var t0=Date.now(),shown=false;
     (function w(){
       if(box._tk){
-        var k=box._tk;box._tk="";if(0)try{window.turnstile.reset(box._tw)}catch(e){}
+        var k=box._tk;box._tk="";box._u=true;
         if(shown&&err&&err.textContent===t("tsw")){err.textContent="";err.className="err"}
         res(k);return}
       if(box._tf){if(err)err.className="err";rej({message:"captcha_load"});return}
       if(Date.now()-t0>15000){if(err)err.className="err";rej({message:"captcha_timeout"});return}
       if(!shown&&err&&Date.now()-t0>600){shown=true;err.className="err ok";err.textContent=t("tsw")}
       setTimeout(w,150)})()})}
+/* Токен одноразовый и действует, пока Supabase его проверяет. Новый просим только когда запрос закончился (успехом или ошибкой). */
+function tsDone(box){if(box&&box._u){box._u=false;box._tk="";try{window.turnstile.reset(box._tw)}catch(e){}}}
 /* виджет создаём, когда окно входа, регистрации, восстановления или смены пароля открывается */
 var tsObs=new MutationObserver(function(ms){ms.forEach(function(m){var d=m.target;if(d.open)[].forEach.call(d.querySelectorAll(".cf-ts"),tsMount)})});
 ["dIn","dReg","dRst","dPw"].forEach(function(i){tsObs.observe($(i),{attributes:true,attributeFilter:["open"]})});
 function authErr(e){
   var m=(e&&e.message||"").toLowerCase();
   if(m==="captcha_load")return t("tsl");
- if(m==="captcha_timeout"||m.indexOf("captcha")>-1)return t("tse")+" ["+m+"]";
+  if(m==="captcha_timeout"||m.indexOf("captcha")>-1)return t("tse")+" ["+m+"]";
   if(m.indexOf("invalid login")>-1)return"Неверная почта или пароль.";
   if(m.indexOf("already registered")>-1||m.indexOf("already been registered")>-1)return"Эта почта уже зарегистрирована. Нажмите «Войти».";
   if(m.indexOf("not confirmed")>-1)return"Почта не подтверждена. Откройте письмо от сервиса и перейдите по ссылке.";
@@ -1568,9 +1570,9 @@ function addResend(err,mail){
   var b=document.createElement("button");b.type="button";b.className="lk";b.textContent=t("rsd");b.style.marginLeft="8px";
   b.addEventListener("click",function(){
     b.disabled=true;
-    tsTake(err.closest("dialog").querySelector(".cf-ts"),err).then(function(tok){return sb.auth.resend({type:"signup",email:mail,options:{emailRedirectTo:backUrl(),captchaToken:tok||undefined}})}).then(function(r){
+    var bx=err.closest("dialog").querySelector(".cf-ts");tsTake(bx,err).then(function(tok){return sb.auth.resend({type:"signup",email:mail,options:{emailRedirectTo:backUrl(),captchaToken:tok||undefined}})}).then(function(r){
       err.className=r.error?"err":"err ok";err.textContent=r.error?authErr(r.error):t("rsok")+" "+mail+".";
-      if(r.error)addResend(err,mail)},function(x){b.disabled=false;err.className="err";err.textContent=authErr(x)})});
+      if(r.error)addResend(err,mail)},function(x){b.disabled=false;err.className="err";err.textContent=authErr(x)}).then(function(){tsDone(bx)})});
   err.appendChild(b)}
 /* Вход и регистрация через Google. Пароль человек не вводит, а почту подтверждает сам Google.
    Включается в Supabase: Authentication -> Sign In / Providers -> Google. Новый человек становится гражданином (профиль создаёт сервер). */
@@ -1586,7 +1588,7 @@ function authForm(form,errId,fn){
     err.textContent="";err.className="err";
     if(!sb){err.textContent="Сервер входа недоступен. Откройте сайт через Live Server с интернетом.";return}
     btn.disabled=true;
-    fn(err).then(function(){btn.disabled=false},function(x){err.textContent=authErr(x);btn.disabled=false})})}
+    fn(err).then(function(){btn.disabled=false},function(x){err.textContent=authErr(x);btn.disabled=false}).then(function(){[].forEach.call(form.querySelectorAll(".cf-ts"),tsDone)})})}
 authForm($("fIn"),"iErr",function(err){
   var mail=$("i1").value.trim();
   return tsTake($("tsIn"),err).then(function(tok){return sb.auth.signInWithPassword({email:mail,password:$("i2").value,options:{captchaToken:tok||undefined}})}).then(function(r){
